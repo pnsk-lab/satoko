@@ -294,7 +294,9 @@ client.once("clientReady", async()=>{
 								fs.renameSync(`2-${out}`, out);
 							}else{
 								try{
-									await execPromise(`/usr/dectalk/bin/say --output ${out} --input ${inf}`);
+									const say = true ? "/usr/local/bin/sharpvox" : "/usr/dectalk/bin/say";
+
+									await execPromise(`${say} --output ${out} --input ${inf}`);
 								}catch{
 									f = true;
 								}
@@ -665,7 +667,7 @@ function short_phoneme(e, ph, du, pi){
 }
 
 function phon(c){
-	return c.replace(/([a-zA-Z_]+)<([0-9]+),([0-9]+)>/, short_phoneme);
+	return c.replace(/([a-zA-Z_]+)<([0-9]+),([0-9]+)>/g, short_phoneme);
 }
 
 client.on("messageCreate", async(m)=>{
